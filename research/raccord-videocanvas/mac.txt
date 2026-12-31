@@ -1,0 +1,5 @@
+darwin arm64 v24.21.0 PASS castingRoleSentence, clipLength
+bafae77849edd0d0b9b19fc092a34baaf589030b 2026-09-03 refactor(credits): remove per-run credit estimation, keep only the header balance
+b53d005fe097c84efe6ab66d9458a86a0ee0b60d02e2dbf22bcdbcfcf43287d0
+de46d2c90d7bd60c6b54fa93d1d9ade1a31b6c16 2026-12-12 Merge pull request #209 from zaylora/fix/script-import-body-truncation
+8bb70702420ee56a5842b67f89aab6df1275a5fb9f68537c682c9c70f9a3d3cf

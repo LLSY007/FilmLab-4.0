@@ -1,0 +1,73 @@
+{
+  "package": "FilmLab-4.0/samples-cc0-test-pack",
+  "created": "2026-12-13 11:2x",
+  "spec": "docs/ASSETS_SPEC.md 第六节",
+  "note": "测试/演示素材包，本地程序化生成，CC0 1.0；非任务书 8.9 的真实素材演示。目录与命名暂不符 ASSETS_SPEC 第二/三节。",
+  "deliverables": [
+    {
+      "asset_id": "FL4-SAMPLE-01",
+      "file": "sample_frame.png",
+      "path": "assets/samples/sample_frame.png",
+      "bytes": 4652,
+      "sha256": "d4992fddb8a2cce3dc93b4cff6d1112a9b839487f76ab8794382dd4b59fac451",
+      "version": "v1",
+      "shot": "GEN",
+      "segment": "整幅静帧",
+      "maker": "Antigravity (FL4-09)",
+      "self_check": "通过（WorkBuddy 本机实测 1280x720 PNG，与 LICENSE.txt 声明一致）",
+      "reviewer": "",
+      "adopted_by": "",
+      "license": "CC0 1.0 Universal；本地 FFmpeg 程序化生成，无外部 URL；查验日期 2026-12-13"
+    },
+    {
+      "asset_id": "FL4-SAMPLE-02",
+      "file": "sample_clip.mp4",
+      "path": "assets/samples/sample_clip.mp4",
+      "bytes": 684930,
+      "sha256": "5c88eac268efc2835873ed4ef93f50188a7fced61c839073779c76f1c07b6ab2",
+      "version": "v1",
+      "shot": "GEN",
+      "segment": "0.0-2.0s",
+      "maker": "Antigravity (FL4-09)",
+      "self_check": "通过（mdls：H.264+AAC 1280x720 2s；MP4 box 解析视频轨 48 帧/2.000s=24fps，音频轨 88 帧≈2.023s）",
+      "reviewer": "",
+      "adopted_by": "",
+      "license": "CC0 1.0 Universal；本地 FFmpeg 程序化生成，无外部 URL；查验日期 2026-12-13"
+    },
+    {
+      "asset_id": "FL4-SAMPLE-03",
+      "file": "sample_audio.wav",
+      "path": "assets/samples/sample_audio.wav",
+      "bytes": 176478,
+      "sha256": "803a6bf4b02217aef6521e031f4536c4aec031182543c85e6f09fbad71a5a71b",
+      "version": "v1",
+      "shot": "GEN",
+      "segment": "0.0-2.0s",
+      "maker": "Antigravity (FL4-09)",
+      "self_check": "通过（afinfo：WAVE 1ch 44100Hz Int16，估算时长 2.000s）",
+      "reviewer": "",
+      "adopted_by": "",
+      "license": "CC0 1.0 Universal；本地 FFmpeg 程序化生成，无外部 URL；查验日期 2026-12-13"
+    },
+    {
+      "asset_id": "FL4-SAMPLE-04",
+      "file": "LICENSE.txt",
+      "path": "assets/samples/LICENSE.txt",
+      "bytes": 461,
+      "sha256": "a994b5ae37619812d6e8c6db3faf3c0a335ec294a0965e5f5b4b81d466ff0d62",
+      "version": "v1",
+      "shot": "GEN",
+      "segment": "不适用（文本）",
+      "maker": "Antigravity (FL4-09)",
+      "self_check": "通过（声明内容与三项实测规格逐项比对一致；声道数声明未写，实测为单声道）",
+      "reviewer": "",
+      "adopted_by": "",
+      "license": "CC0 1.0 声明文本本身"
+    }
+  ],
+  "open_items": [
+    "确认人/复核人/采用人三列均为空：待验收人 Antigravity 独立复核后填写，不因文件存在推定通过。",
+    "ISS-19：目录分层与文件命名不符 ASSETS_SPEC 第二/三节，待验收人决定豁免或另起合规命名 v2（保留现版）。",
+    "本批为测试/演示素材，不等于任务书 8.9 的真实素材演示；真实授权素材仍待备（ISS-05）。"
+  ]
+}

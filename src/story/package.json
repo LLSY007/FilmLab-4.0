@@ -1,0 +1,11 @@
+{
+  "name": "@filmlab/story",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FL4-04 剧本/场次/角色/分镜/提示词继承逻辑与示例项目（DeepSeek）。技术栈未冻结前用零依赖 Node ESM，待与 src/shared 对齐。",
+  "scripts": {
+    "demo": "node demo.js",
+    "test": "node selftest.js"
+  }
+}

@@ -1,0 +1,87 @@
+/* FilmLab 4.0 · FL4-05 设计 token v1
+ * 用法：在 :root 引入；组件只用 var(--fl-*)，不写死颜色/尺寸。
+ * 对应规范：specs/ui-ux/FL4-05_交互规范_v1.md 第 8 章。
+ */
+
+:root {
+  /* 色彩 · 深色主题 */
+  --fl-bg-canvas: #14161a;
+  --fl-bg-panel: #1b1e24;
+  --fl-bg-elevated: #22262e;
+  --fl-bg-hover: #262b34;
+  --fl-border: #2c313a;
+  --fl-border-strong: #3a404b;
+  --fl-text-primary: #e6e8ec;
+  --fl-text-secondary: #9aa1ac;
+  --fl-text-tertiary: #6b7280;
+  --fl-accent: #4c8dff;
+  --fl-accent-weak: rgba(76, 141, 255, 0.16);
+  --fl-success: #34c759;
+  --fl-warning: #ff9f0a;
+  --fl-danger: #ff453a;
+  --fl-media-bg: #0b0d10;
+
+  /* 布局（px） */
+  --fl-topbar-h: 44px;
+  --fl-rail-w: 48px;
+  --fl-inspector-w: 320px;
+  --fl-inspector-min: 280px;
+  --fl-inspector-max: 420px;
+  --fl-timeline-collapsed-h: 32px;
+  --fl-timeline-h: 240px;
+  --fl-timeline-min: 200px;
+  --fl-timeline-max: 360px;
+  --fl-statusbar-h: 24px;
+  --fl-track-header-w: 160px;
+  --fl-track-video-h: 56px;
+  --fl-track-audio-h: 40px;
+  --fl-canvas-min-w: 640px;
+
+  /* 间距 · 4px 基网格 */
+  --fl-space-1: 4px;
+  --fl-space-2: 8px;
+  --fl-space-3: 12px;
+  --fl-space-4: 16px;
+  --fl-space-6: 24px;
+  --fl-space-8: 32px;
+
+  /* 控件 */
+  --fl-control-h: 28px;
+  --fl-row-h: 32px;
+  --fl-radius-sm: 6px;
+  --fl-radius-md: 8px;
+  --fl-radius-lg: 12px;
+  --fl-radius-clip: 4px;
+  --fl-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --fl-focus-ring: 0 0 0 2px var(--fl-accent), 0 0 0 3px #fff;
+
+  /* 字体 */
+  --fl-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue",
+    "Noto Sans SC", sans-serif;
+  --fl-text-11: 11px;
+  --fl-text-12: 12px;
+  --fl-text-13: 13px;
+  --fl-text-15: 15px;
+  --fl-text-20: 20px;
+  --fl-line: 1.4;
+
+  /* 动效 */
+  --fl-dur-panel: 160ms;
+  --fl-dur-overlay: 120ms;
+  --fl-dur-locate: 200ms;
+  --fl-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 数字统一等宽，避免时间码/坐标跳动 */
+.fl-num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fl-dur-panel: 0ms;
+    --fl-dur-overlay: 0ms;
+    --fl-dur-locate: 0ms;
+  }
+}

@@ -1,0 +1,5 @@
+# FilmLab 4.0 Sample Media License
+
+- Files: `sample_frame.png` (1280x720 PNG), `sample_clip.mp4` (1280x720 24fps H.264+AAC 2s), `sample_audio.wav` (44.1kHz 2s WAV)
+- Origin: Procedurally generated locally via FFmpeg (`testsrc2`, `smptehdbars`, `sine`) on 2026-12-13 by Antigravity (FL4-09).
+- License: CC0 1.0 Universal (Public Domain Dedication) — zero third-party copyright or commercial restrictions; safe for offline/local FilmLab 4.0 testing and demos.

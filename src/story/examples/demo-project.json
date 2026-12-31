@@ -1,0 +1,1962 @@
+{
+  "schemaVersion": "4.0.0",
+  "id": "proj_watchshop",
+  "name": "修表铺的最后一夜",
+  "createdAt": "2026-12-13T00:00:00.000Z",
+  "updatedAt": "2026-12-13T00:00:00.000Z",
+  "canvas": {
+    "viewport": {
+      "x": 0,
+      "y": 0,
+      "zoom": 1
+    },
+    "nodes": {
+      "node_script": {
+        "id": "node_script",
+        "entityId": "script_watchshop-v1",
+        "x": 0,
+        "y": 0,
+        "groupId": null,
+        "kind": "script"
+      },
+      "node_scene-02": {
+        "id": "node_scene-02",
+        "entityId": "scene_02",
+        "x": 320,
+        "y": -120,
+        "groupId": null,
+        "kind": "scene"
+      },
+      "node_scene-03": {
+        "id": "node_scene-03",
+        "entityId": "scene_03",
+        "x": 320,
+        "y": 120,
+        "groupId": null,
+        "kind": "scene"
+      },
+      "node_shot-0201": {
+        "id": "node_shot-0201",
+        "entityId": "shot_0201",
+        "x": 640,
+        "y": -240,
+        "groupId": null,
+        "kind": "shot"
+      },
+      "node_shot-0202": {
+        "id": "node_shot-0202",
+        "entityId": "shot_0202",
+        "x": 640,
+        "y": -120,
+        "groupId": null,
+        "kind": "shot"
+      },
+      "node_shot-0301": {
+        "id": "node_shot-0301",
+        "entityId": "shot_0301",
+        "x": 640,
+        "y": 0,
+        "groupId": null,
+        "kind": "shot"
+      },
+      "node_shot-0302": {
+        "id": "node_shot-0302",
+        "entityId": "shot_0302",
+        "x": 640,
+        "y": 120,
+        "groupId": null,
+        "kind": "shot"
+      },
+      "node_shot-0303": {
+        "id": "node_shot-0303",
+        "entityId": "shot_0303",
+        "x": 640,
+        "y": 240,
+        "groupId": null,
+        "kind": "shot"
+      },
+      "node_shot-0304": {
+        "id": "node_shot-0304",
+        "entityId": "shot_0304",
+        "x": 640,
+        "y": 360,
+        "groupId": null,
+        "kind": "shot"
+      },
+      "node_char-laozhou": {
+        "id": "node_char-laozhou",
+        "entityId": "char_laozhou",
+        "x": 0,
+        "y": 360,
+        "groupId": null,
+        "kind": "character"
+      },
+      "node_char-zhoumin": {
+        "id": "node_char-zhoumin",
+        "entityId": "char_zhoumin",
+        "x": 0,
+        "y": 480,
+        "groupId": null,
+        "kind": "character"
+      },
+      "node_loc-shop": {
+        "id": "node_loc-shop",
+        "entityId": "loc_shop",
+        "x": 320,
+        "y": 360,
+        "groupId": null,
+        "kind": "location"
+      },
+      "node_prompt-0301": {
+        "id": "node_prompt-0301",
+        "entityId": "prompt_0301",
+        "x": 960,
+        "y": 0,
+        "groupId": null,
+        "kind": "prompt"
+      },
+      "node_prompt-0303": {
+        "id": "node_prompt-0303",
+        "entityId": "prompt_0303",
+        "x": 960,
+        "y": 240,
+        "groupId": null,
+        "kind": "prompt"
+      }
+    },
+    "edges": {
+      "edge_01": {
+        "id": "edge_01",
+        "from": "node_script",
+        "to": "node_scene-02",
+        "kind": "包含"
+      },
+      "edge_02": {
+        "id": "edge_02",
+        "from": "node_script",
+        "to": "node_scene-03",
+        "kind": "包含"
+      },
+      "edge_03": {
+        "id": "edge_03",
+        "from": "node_scene-02",
+        "to": "node_shot-0201",
+        "kind": "包含"
+      },
+      "edge_04": {
+        "id": "edge_04",
+        "from": "node_scene-02",
+        "to": "node_shot-0202",
+        "kind": "包含"
+      },
+      "edge_05": {
+        "id": "edge_05",
+        "from": "node_scene-03",
+        "to": "node_shot-0301",
+        "kind": "包含"
+      },
+      "edge_06": {
+        "id": "edge_06",
+        "from": "node_scene-03",
+        "to": "node_shot-0302",
+        "kind": "包含"
+      },
+      "edge_07": {
+        "id": "edge_07",
+        "from": "node_scene-03",
+        "to": "node_shot-0303",
+        "kind": "包含"
+      },
+      "edge_08": {
+        "id": "edge_08",
+        "from": "node_scene-03",
+        "to": "node_shot-0304",
+        "kind": "包含"
+      },
+      "edge_09": {
+        "id": "edge_09",
+        "from": "node_scene-02",
+        "to": "node_char-zhoumin",
+        "kind": "出场"
+      },
+      "edge_10": {
+        "id": "edge_10",
+        "from": "node_scene-03",
+        "to": "node_char-laozhou",
+        "kind": "出场"
+      },
+      "edge_11": {
+        "id": "edge_11",
+        "from": "node_scene-03",
+        "to": "node_char-zhoumin",
+        "kind": "出场"
+      },
+      "edge_12": {
+        "id": "edge_12",
+        "from": "node_scene-03",
+        "to": "node_loc-shop",
+        "kind": "使用"
+      },
+      "edge_13": {
+        "id": "edge_13",
+        "from": "node_shot-0301",
+        "to": "node_prompt-0301",
+        "kind": "绑定"
+      },
+      "edge_14": {
+        "id": "edge_14",
+        "from": "node_shot-0303",
+        "to": "node_prompt-0303",
+        "kind": "绑定"
+      },
+      "edge_15": {
+        "id": "edge_15",
+        "from": "node_prompt-0301",
+        "to": "node_scene-03",
+        "kind": "继承"
+      },
+      "edge_16": {
+        "id": "edge_16",
+        "from": "node_prompt-0303",
+        "to": "node_scene-03",
+        "kind": "继承"
+      },
+      "edge_17": {
+        "id": "edge_17",
+        "from": "node_shot-0201",
+        "to": "node_shot-0202",
+        "kind": "衔接"
+      },
+      "edge_18": {
+        "id": "edge_18",
+        "from": "node_shot-0202",
+        "to": "node_shot-0301",
+        "kind": "衔接"
+      },
+      "edge_19": {
+        "id": "edge_19",
+        "from": "node_shot-0301",
+        "to": "node_shot-0302",
+        "kind": "衔接"
+      },
+      "edge_20": {
+        "id": "edge_20",
+        "from": "node_shot-0302",
+        "to": "node_shot-0303",
+        "kind": "衔接"
+      },
+      "edge_21": {
+        "id": "edge_21",
+        "from": "node_shot-0303",
+        "to": "node_shot-0304",
+        "kind": "衔接"
+      }
+    },
+    "groups": {}
+  },
+  "assets": {},
+  "story": {
+    "script": {
+      "id": "script_watchshop-v1",
+      "version": 1,
+      "status": "草案",
+      "synopsis": {
+        "起": "周敏拖着行李回到镇上，看见父亲的修表铺门半掩。",
+        "承": "父亲已把工具装箱，明早搬走；她要他修完最后一块表再走，他拒绝。",
+        "转": "她自己上弦，表走了；父亲说表冠昨晚就上过弦。",
+        "合": "父亲把铺门钥匙放进她手心。"
+      },
+      "sceneOrder": [
+        "scene_02",
+        "scene_03"
+      ],
+      "note": "教学示例项目：原创内容，非任何正式项目；参数为示例值，未生成、未验收。",
+      "language": "zh-CN",
+      "logline": "女儿必须在父亲关店前，亲手让一块停摆的表重新走起来。",
+      "pov": "女儿的视点；观众和她同时知道关店，比她晚一步知道表早已修好。",
+      "genre": "家庭短片",
+      "targetDurationSec": 180,
+      "filmSpec": {
+        "cameraRef": null,
+        "lensRef": null,
+        "aspect": "16:9",
+        "resolution": null,
+        "fps": 24,
+        "grain": null,
+        "color": null,
+        "eraTaboos": [],
+        "note": "示例值，仅作教学；正式项目由 01 摄影表锁定。"
+      },
+      "exceptions": []
+    },
+    "scenes": {
+      "scene_02": {
+        "id": "scene_02",
+        "scriptId": "script_watchshop-v1",
+        "order": 1,
+        "code": "场 02",
+        "slug": "外景 镇街 夜",
+        "locationId": "loc_street",
+        "timeOfDay": "夜",
+        "date": null,
+        "targetDurationSec": 8,
+        "characterIds": [
+          "char_zhoumin"
+        ],
+        "propIds": [],
+        "enterInfo": "周敏拖着行李进镇。",
+        "conflictAction": "她看见铺门半掩，停了一下。",
+        "exitInfo": "她推门进去。",
+        "blocking": "周敏自南向北走到铺门前，停在门外。",
+        "shotOrder": [
+          "shot_0201",
+          "shot_0202"
+        ],
+        "linkIn": {
+          "fromSceneId": null,
+          "note": "全片开场"
+        },
+        "linkOut": {
+          "toSceneId": "scene_03",
+          "note": "推门动作接场 03 的门口冷光"
+        },
+        "openQuestions": [
+          "镇街年代陈设与光源待考据"
+        ],
+        "status": "草案",
+        "beats": [
+          {
+            "id": "beat_02-1",
+            "sceneId": "scene_02",
+            "order": 1,
+            "type": "进入信息",
+            "text": "周敏拖着行李进镇。",
+            "skip": false,
+            "skipReason": null
+          },
+          {
+            "id": "beat_02-2",
+            "sceneId": "scene_02",
+            "order": 2,
+            "type": "动作",
+            "text": "她看见铺门半掩，停了一下，然后推门。",
+            "skip": false,
+            "skipReason": null
+          }
+        ],
+        "lines": []
+      },
+      "scene_03": {
+        "id": "scene_03",
+        "scriptId": "script_watchshop-v1",
+        "order": 2,
+        "code": "场 03",
+        "slug": "内景 修表铺 夜",
+        "locationId": "loc_shop",
+        "timeOfDay": "夜",
+        "date": null,
+        "targetDurationSec": 40,
+        "characterIds": [
+          "char_laozhou",
+          "char_zhoumin"
+        ],
+        "propIds": [
+          "prop_watch",
+          "prop_key",
+          "prop_crate",
+          "prop_lamp"
+        ],
+        "enterInfo": "父亲已把工具装箱，明早搬走。",
+        "conflictAction": "女儿要他修完最后一块表再走，父亲拒绝；女儿自己上弦。",
+        "exitInfo": "表走了；父亲把钥匙放进她手心，她才知道表早就修好了。",
+        "blocking": "老周坐工作台北侧，面朝南；周敏自门口走到工作台东端与东墙之间的通道，面朝西。",
+        "shotOrder": [
+          "shot_0301",
+          "shot_0302",
+          "shot_0303",
+          "shot_0304"
+        ],
+        "linkIn": {
+          "fromSceneId": "scene_02",
+          "note": "接场 02 的推门动作"
+        },
+        "linkOut": {
+          "toSceneId": null,
+          "note": "尾镜停在周敏握钥匙的手，场 04 从这只手起（场 04 未写）"
+        },
+        "openQuestions": [
+          "年代陈设与工具来源待考据",
+          "上弦后表针走动的机械表现能否生成待核对"
+        ],
+        "status": "草案",
+        "beats": [
+          {
+            "id": "beat_03-1",
+            "sceneId": "scene_03",
+            "order": 1,
+            "type": "进入信息",
+            "text": "父亲把最后一把镊子放进木箱，合上箱盖。",
+            "skip": false,
+            "skipReason": null
+          },
+          {
+            "id": "beat_03-2",
+            "sceneId": "scene_03",
+            "order": 2,
+            "type": "冲突",
+            "text": "女儿要他修完最后一块表再走，父亲拒绝。",
+            "skip": false,
+            "skipReason": null
+          },
+          {
+            "id": "beat_03-3",
+            "sceneId": "scene_03",
+            "order": 3,
+            "type": "动作",
+            "text": "女儿自己拧动表冠，表针开始走。",
+            "skip": false,
+            "skipReason": null
+          },
+          {
+            "id": "beat_03-4",
+            "sceneId": "scene_03",
+            "order": 4,
+            "type": "揭示",
+            "text": "父亲说表冠昨晚就上过弦，把钥匙放进她手心。",
+            "skip": false,
+            "skipReason": null
+          },
+          {
+            "id": "beat_03-5",
+            "sceneId": "scene_03",
+            "order": 5,
+            "type": "离开信息",
+            "text": "周敏握着钥匙，低头看表。",
+            "skip": false,
+            "skipReason": null
+          }
+        ],
+        "lines": [
+          {
+            "id": "line_0301",
+            "sceneId": "scene_03",
+            "beatId": "beat_03-2",
+            "speakerId": "char_zhoumin",
+            "text": "爸，这块表你修了一半。",
+            "pause": null,
+            "estimatedSec": null,
+            "shotIds": [
+              "shot_0302"
+            ],
+            "status": "待实测"
+          },
+          {
+            "id": "line_0302",
+            "sceneId": "scene_03",
+            "beatId": "beat_03-2",
+            "speakerId": "char_laozhou",
+            "text": "明天早上就走。",
+            "pause": null,
+            "estimatedSec": null,
+            "shotIds": [
+              "shot_0302"
+            ],
+            "status": "待实测"
+          },
+          {
+            "id": "line_0303",
+            "sceneId": "scene_03",
+            "beatId": "beat_03-2",
+            "speakerId": "char_zhoumin",
+            "text": "它停了三年。",
+            "pause": null,
+            "estimatedSec": null,
+            "shotIds": [
+              "shot_0302"
+            ],
+            "status": "待实测"
+          },
+          {
+            "id": "line_0304",
+            "sceneId": "scene_03",
+            "beatId": "beat_03-3",
+            "speakerId": "char_laozhou",
+            "text": "我知道。",
+            "pause": "不看她",
+            "estimatedSec": null,
+            "shotIds": [
+              "shot_0303"
+            ],
+            "status": "待实测"
+          },
+          {
+            "id": "line_0305",
+            "sceneId": "scene_03",
+            "beatId": "beat_03-3",
+            "speakerId": "char_zhoumin",
+            "text": "……走了。",
+            "pause": "上弦后",
+            "estimatedSec": null,
+            "shotIds": [
+              "shot_0303"
+            ],
+            "status": "待实测"
+          },
+          {
+            "id": "line_0306",
+            "sceneId": "scene_03",
+            "beatId": "beat_03-4",
+            "speakerId": "char_laozhou",
+            "text": "早就走了。表冠我昨晚上过弦。",
+            "pause": null,
+            "estimatedSec": null,
+            "shotIds": [
+              "shot_0304"
+            ],
+            "status": "待实测"
+          }
+        ]
+      }
+    },
+    "shots": {
+      "shot_0201": {
+        "id": "shot_0201",
+        "sceneId": "scene_02",
+        "order": 1,
+        "code": "SH02-01",
+        "version": 1,
+        "beatIds": [
+          "beat_02-1"
+        ],
+        "durationSec": 4,
+        "motivation": "交代周敏回到镇上，并让观众先看见铺门。",
+        "shotSize": "全景",
+        "angle": "平视",
+        "camera": {
+          "move": "固定",
+          "from": {
+            "x": 0,
+            "y": 1.5,
+            "z": -6
+          },
+          "to": null,
+          "target": {
+            "x": 0,
+            "y": 1.2,
+            "z": 1.5
+          },
+          "speed": null,
+          "focalLengthMm": 28,
+          "focalLengthToMm": null
+        },
+        "actions": [
+          {
+            "fromSec": 0,
+            "toSec": 4,
+            "text": "周敏拖着行李自画面深处向铺门走来"
+          }
+        ],
+        "eyeline": "周敏看向铺门",
+        "light": "街灯冷光自上而下；铺门内透出暖光",
+        "landmarks": [
+          "修表铺玻璃门",
+          "街灯"
+        ],
+        "characterIds": [
+          "char_zhoumin"
+        ],
+        "propStates": [],
+        "linkIn": {
+          "fromShotId": null,
+          "note": "全片首镜"
+        },
+        "linkOut": {
+          "toShotId": "shot_0202",
+          "note": "周敏走到门前"
+        },
+        "cutPoint": "动作阶段：停步",
+        "sound": {
+          "sync": [],
+          "post": [
+            "行李轮声",
+            "远处自行车铃"
+          ]
+        },
+        "postItems": [],
+        "refs": [
+          {
+            "refId": "ref_zhoumin-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          }
+        ],
+        "generation": {
+          "method": "文生",
+          "model": null,
+          "limitsNote": "待核对"
+        },
+        "acceptance": {
+          "frames": [
+            {
+              "tSec": 0,
+              "desc": "周敏在街口"
+            },
+            {
+              "tSec": 4,
+              "desc": "走到铺门前"
+            }
+          ],
+          "fallback": [
+            "拆成两镜：远景走近＋门前停步"
+          ]
+        },
+        "continuity": {
+          "cameraPos": "固定",
+          "rotation": "固定",
+          "focalLengthMm": 28,
+          "subjectMove": "周敏由远及近",
+          "significantMotion": "无"
+        },
+        "nearFiveCheck": "全片首镜，无前镜可比",
+        "status": "草案",
+        "promptId": null,
+        "cameraPreset": {
+          "id": "cam_0201",
+          "label": "SH02-01 全景机位",
+          "note": "关键帧由 src/story/camera.js 从 shot.camera 推导；坐标为导演台世界坐标（米）"
+        }
+      },
+      "shot_0202": {
+        "id": "shot_0202",
+        "sceneId": "scene_02",
+        "order": 2,
+        "code": "SH02-02",
+        "version": 1,
+        "beatIds": [
+          "beat_02-2"
+        ],
+        "durationSec": 4,
+        "motivation": "她在门前停一下，再推门，给场 03 一个进入动作。",
+        "shotSize": "中近景",
+        "angle": "平视",
+        "camera": {
+          "move": "固定",
+          "from": {
+            "x": 1.2,
+            "y": 1.4,
+            "z": -1.5
+          },
+          "to": null,
+          "target": {
+            "x": 0,
+            "y": 1.4,
+            "z": 1.2
+          },
+          "speed": null,
+          "focalLengthMm": 40,
+          "focalLengthToMm": null
+        },
+        "actions": [
+          {
+            "fromSec": 0,
+            "toSec": 2,
+            "text": "周敏停在门前，手抬起"
+          },
+          {
+            "fromSec": 2,
+            "toSec": 4,
+            "text": "她推门，门缝的暖光变宽"
+          }
+        ],
+        "eyeline": "周敏看向门内",
+        "light": "街灯冷光在她背后；门内暖光打在她脸上",
+        "landmarks": [
+          "修表铺玻璃门"
+        ],
+        "characterIds": [
+          "char_zhoumin"
+        ],
+        "propStates": [],
+        "linkIn": {
+          "fromShotId": "shot_0201",
+          "note": "接上一镜的停步位置"
+        },
+        "linkOut": {
+          "toShotId": "shot_0301",
+          "note": "推门动作接场 03 首镜的门口冷光"
+        },
+        "cutPoint": "动作阶段：门被推开",
+        "sound": {
+          "sync": [],
+          "post": [
+            "门轴声"
+          ]
+        },
+        "postItems": [],
+        "refs": [
+          {
+            "refId": "ref_zhoumin-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          }
+        ],
+        "generation": {
+          "method": "图生",
+          "model": null,
+          "limitsNote": "待核对"
+        },
+        "acceptance": {
+          "frames": [
+            {
+              "tSec": 0,
+              "desc": "手抬起"
+            },
+            {
+              "tSec": 4,
+              "desc": "门已推开"
+            }
+          ],
+          "fallback": [
+            "只拍门缝暖光变宽，不拍人脸"
+          ]
+        },
+        "continuity": {
+          "cameraPos": "固定",
+          "rotation": "固定",
+          "focalLengthMm": 40,
+          "subjectMove": "周敏原位，手推门",
+          "significantMotion": "无"
+        },
+        "nearFiveCheck": "与 SH02-01 均为固定机位，景别由全景到中近景，叙事功能不同（交代→进入），不构成重复",
+        "status": "草案",
+        "promptId": null,
+        "cameraPreset": {
+          "id": "cam_0202",
+          "label": "SH02-02 中近景机位",
+          "note": "关键帧由 src/story/camera.js 从 shot.camera 推导；坐标为导演台世界坐标（米）"
+        }
+      },
+      "shot_0301": {
+        "id": "shot_0301",
+        "sceneId": "scene_03",
+        "order": 1,
+        "code": "SH03-01",
+        "version": 1,
+        "beatIds": [
+          "beat_03-1"
+        ],
+        "durationSec": 8,
+        "motivation": "交代已经装箱、明早就走，并让父女处在同一空间的两端。",
+        "shotSize": "中景",
+        "angle": "平视",
+        "camera": {
+          "move": "固定",
+          "from": {
+            "x": 2.0,
+            "y": 1.1,
+            "z": 1.2
+          },
+          "to": null,
+          "target": {
+            "x": 1.4,
+            "y": 1.0,
+            "z": 0
+          },
+          "speed": null,
+          "focalLengthMm": 35,
+          "focalLengthToMm": null
+        },
+        "actions": [
+          {
+            "fromSec": 0,
+            "toSec": 3,
+            "text": "老周把镊子放进木箱"
+          },
+          {
+            "fromSec": 3,
+            "toSec": 8,
+            "text": "合上箱盖，抬头看向门口"
+          }
+        ],
+        "eyeline": "老周由箱内转向门口",
+        "light": "台灯暖光自东侧打在老周左侧脸与双手；门口街灯冷光勾出周敏的轮廓",
+        "landmarks": [
+          "工作台",
+          "绿罩台灯",
+          "临街玻璃门"
+        ],
+        "characterIds": [
+          "char_laozhou",
+          "char_zhoumin"
+        ],
+        "propStates": [
+          {
+            "propId": "prop_crate",
+            "holder": "char_laozhou",
+            "hand": "双手",
+            "state": "未封 → 已封"
+          },
+          {
+            "propId": "prop_lamp",
+            "holder": null,
+            "hand": null,
+            "state": "亮"
+          }
+        ],
+        "linkIn": {
+          "fromShotId": "shot_0202",
+          "note": "场 02 尾镜的街灯冷光与本镜门口冷光一致"
+        },
+        "linkOut": {
+          "toShotId": "shot_0302",
+          "note": "箱盖合上的声音先行，剪在周敏迈步"
+        },
+        "cutPoint": "声音先行：箱盖合上",
+        "sound": {
+          "sync": [],
+          "post": [
+            "镊子落箱",
+            "箱盖合上",
+            "街声"
+          ]
+        },
+        "postItems": [],
+        "refs": [
+          {
+            "refId": "ref_laozhou-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_zhoumin-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_shop-plan",
+            "version": 1,
+            "use": "空间",
+            "priority": 2,
+            "status": "未试"
+          }
+        ],
+        "generation": {
+          "method": "图生",
+          "model": null,
+          "limitsNote": "待核对"
+        },
+        "acceptance": {
+          "frames": [
+            {
+              "tSec": 0,
+              "desc": "镊子入箱"
+            },
+            {
+              "tSec": 4,
+              "desc": "箱盖合上"
+            },
+            {
+              "tSec": 8,
+              "desc": "抬头"
+            }
+          ],
+          "fallback": [
+            "只拍老周的手与箱盖（近景），不拍全身"
+          ]
+        },
+        "continuity": {
+          "cameraPos": "固定",
+          "rotation": "固定",
+          "focalLengthMm": 35,
+          "subjectMove": "老周手部小幅，周敏不动",
+          "significantMotion": "无"
+        },
+        "nearFiveCheck": "场 03 首镜；与 SH02-02 同为固定机位但空间不同，不构成重复",
+        "status": "草案",
+        "promptId": "prompt_0301",
+        "cameraPreset": {
+          "id": "cam_0301",
+          "label": "SH03-01 中景机位",
+          "note": "关键帧由 src/story/camera.js 从 shot.camera 推导；坐标为导演台世界坐标（米）"
+        }
+      },
+      "shot_0302": {
+        "id": "shot_0302",
+        "sceneId": "scene_03",
+        "order": 2,
+        "code": "SH03-02",
+        "version": 1,
+        "beatIds": [
+          "beat_03-2"
+        ],
+        "durationSec": 6,
+        "motivation": "女儿主动靠近并拿起表，把她要自己动手变成动作。",
+        "shotSize": "过肩近景",
+        "angle": "平视",
+        "camera": {
+          "move": "固定",
+          "from": {
+            "x": 1.0,
+            "y": 1.3,
+            "z": 0.6
+          },
+          "to": null,
+          "target": {
+            "x": 1.5,
+            "y": 1.3,
+            "z": 0.9
+          },
+          "speed": null,
+          "focalLengthMm": 50,
+          "focalLengthToMm": null
+        },
+        "actions": [
+          {
+            "fromSec": 0,
+            "toSec": 3,
+            "text": "周敏自门口走到工作台东侧"
+          },
+          {
+            "fromSec": 3,
+            "toSec": 6,
+            "text": "伸手拿起绒布上的怀表"
+          }
+        ],
+        "eyeline": "周敏由老周的脸落到怀表",
+        "light": "周敏面部受门口冷光与台灯暖光各半",
+        "landmarks": [
+          "工作台",
+          "临街玻璃门"
+        ],
+        "characterIds": [
+          "char_laozhou",
+          "char_zhoumin"
+        ],
+        "propStates": [
+          {
+            "propId": "prop_watch",
+            "holder": "char_zhoumin",
+            "hand": "左手掌心",
+            "state": "由绒布（静止）转为在她左手掌心"
+          }
+        ],
+        "linkIn": {
+          "fromShotId": "shot_0301",
+          "note": "接上一镜的迈步，位置与朝向一致"
+        },
+        "linkOut": {
+          "toShotId": "shot_0303",
+          "note": "怀表已在左手掌心，下一镜首帧沿用同一持握"
+        },
+        "cutPoint": "动作阶段：表被拿起",
+        "sound": {
+          "sync": [],
+          "post": [
+            "脚步声",
+            "衣料声"
+          ]
+        },
+        "postItems": [],
+        "refs": [
+          {
+            "refId": "ref_zhoumin-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_watch",
+            "version": 1,
+            "use": "材质",
+            "priority": 2,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_shot0301-tail",
+            "version": 1,
+            "use": "首帧",
+            "priority": 3,
+            "status": "未试"
+          }
+        ],
+        "generation": {
+          "method": "图生",
+          "model": null,
+          "limitsNote": "待核对"
+        },
+        "acceptance": {
+          "frames": [
+            {
+              "tSec": 0,
+              "desc": "刚迈步"
+            },
+            {
+              "tSec": 3,
+              "desc": "站定"
+            },
+            {
+              "tSec": 6,
+              "desc": "表在左手掌心"
+            }
+          ],
+          "fallback": [
+            "拆为两镜：走位 3 秒＋拿表 3 秒"
+          ]
+        },
+        "continuity": {
+          "cameraPos": "固定",
+          "rotation": "固定",
+          "focalLengthMm": 50,
+          "subjectMove": "周敏由门口移至工作台东侧",
+          "significantMotion": "无"
+        },
+        "nearFiveCheck": "与 SH03-01 同为固定机位，景别与焦距不同（35 mm 中景／50 mm 过肩近景），不构成重复",
+        "status": "草案",
+        "promptId": null,
+        "cameraPreset": {
+          "id": "cam_0302",
+          "label": "SH03-02 过肩近景机位",
+          "note": "关键帧由 src/story/camera.js 从 shot.camera 推导；坐标为导演台世界坐标（米）"
+        }
+      },
+      "shot_0303": {
+        "id": "shot_0303",
+        "sceneId": "scene_03",
+        "order": 3,
+        "code": "SH03-03",
+        "version": 1,
+        "beatIds": [
+          "beat_03-3"
+        ],
+        "durationSec": 10,
+        "motivation": "让观众看见表重新走起来，这是全场的转折。",
+        "shotSize": "特写",
+        "angle": "俯角30°",
+        "camera": {
+          "move": "固定",
+          "from": {
+            "x": 1.6,
+            "y": 1.0,
+            "z": 0.4
+          },
+          "to": null,
+          "target": {
+            "x": 1.5,
+            "y": 0.9,
+            "z": 0.2
+          },
+          "speed": null,
+          "focalLengthMm": 85,
+          "focalLengthToMm": null
+        },
+        "actions": [
+          {
+            "fromSec": 0,
+            "toSec": 4,
+            "text": "右手拇指与食指顺时针拧动表冠三次，每次之间约半秒停顿"
+          },
+          {
+            "fromSec": 4,
+            "toSec": 7,
+            "text": "松开表冠，表针开始连续走动"
+          },
+          {
+            "fromSec": 7,
+            "toSec": 10,
+            "text": "右手离开表冠，停在表壳上方约 3 厘米"
+          }
+        ],
+        "eyeline": "手部，镜头内不入脸",
+        "light": "台灯暖光自左上斜入；绒布边缘一道门口冷光",
+        "landmarks": [
+          "工作台绒布",
+          "绿罩台灯罩边缘"
+        ],
+        "characterIds": [
+          "char_zhoumin"
+        ],
+        "propStates": [
+          {
+            "propId": "prop_watch",
+            "holder": "char_zhoumin",
+            "hand": "左手掌心",
+            "state": "停摆 → 走动"
+          }
+        ],
+        "linkIn": {
+          "fromShotId": "shot_0302",
+          "note": "怀表位置、持握手别与上一镜尾帧一致（核对上一镜尾帧）"
+        },
+        "linkOut": {
+          "toShotId": "shot_0304",
+          "note": "右手悬停，表针在走"
+        },
+        "cutPoint": "动作阶段：表冠松开",
+        "sound": {
+          "sync": [],
+          "post": [
+            "上弦棘轮声",
+            "滴答声"
+          ]
+        },
+        "postItems": [],
+        "refs": [
+          {
+            "refId": "ref_zhoumin-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_watch",
+            "version": 1,
+            "use": "材质",
+            "priority": 2,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_shot0302-tail",
+            "version": 1,
+            "use": "首帧",
+            "priority": 3,
+            "status": "未试"
+          }
+        ],
+        "generation": {
+          "method": "图生",
+          "model": null,
+          "limitsNote": "待核对"
+        },
+        "acceptance": {
+          "frames": [
+            {
+              "tSec": 0,
+              "desc": "首帧，表停"
+            },
+            {
+              "tSec": 4,
+              "desc": "表冠刚松开"
+            },
+            {
+              "tSec": 7,
+              "desc": "秒针在走"
+            },
+            {
+              "tSec": 10,
+              "desc": "右手悬停"
+            }
+          ],
+          "fallback": [
+            "拆成两段：0–4 秒上弦、4–10 秒表针走动",
+            "后期合成表针",
+            "取消本特写，在 SH03-04 中只用滴答声交代"
+          ]
+        },
+        "continuity": {
+          "cameraPos": "固定",
+          "rotation": "固定",
+          "focalLengthMm": 85,
+          "subjectMove": "手部原位，右手抬起约 3 厘米",
+          "significantMotion": "无"
+        },
+        "nearFiveCheck": "三镜均为固定机位，景别由中景→过肩近景→特写递进，焦距 35→50→85 mm 递进，不构成重复",
+        "status": "草案",
+        "promptId": "prompt_0303",
+        "cameraPreset": {
+          "id": "cam_0303",
+          "label": "SH03-03 特写机位",
+          "note": "关键帧由 src/story/camera.js 从 shot.camera 推导；坐标为导演台世界坐标（米）"
+        }
+      },
+      "shot_0304": {
+        "id": "shot_0304",
+        "sceneId": "scene_03",
+        "order": 4,
+        "code": "SH03-04",
+        "version": 1,
+        "beatIds": [
+          "beat_03-4",
+          "beat_03-5"
+        ],
+        "durationSec": 16,
+        "motivation": "揭示表早就修好了，把钥匙交出去。",
+        "shotSize": "中近景双人",
+        "angle": "平视",
+        "camera": {
+          "move": "固定",
+          "from": {
+            "x": 1.4,
+            "y": 1.2,
+            "z": 1.0
+          },
+          "to": null,
+          "target": {
+            "x": 1.45,
+            "y": 1.1,
+            "z": 0.3
+          },
+          "speed": null,
+          "focalLengthMm": 40,
+          "focalLengthToMm": null
+        },
+        "actions": [
+          {
+            "fromSec": 0,
+            "toSec": 4,
+            "text": "老周从上衣口袋掏出钥匙"
+          },
+          {
+            "fromSec": 4,
+            "toSec": 9,
+            "text": "把钥匙放进周敏掌心"
+          },
+          {
+            "fromSec": 9,
+            "toSec": 12,
+            "text": "合上她的手指"
+          },
+          {
+            "fromSec": 12,
+            "toSec": 16,
+            "text": "两人都不动，周敏低头看表"
+          }
+        ],
+        "eyeline": "老周看她的手；周敏由老周的脸落到掌心的钥匙，再落到表",
+        "light": "台灯暖光在两人之间",
+        "landmarks": [
+          "工作台",
+          "绿罩台灯"
+        ],
+        "characterIds": [
+          "char_laozhou",
+          "char_zhoumin"
+        ],
+        "propStates": [
+          {
+            "propId": "prop_key",
+            "holder": "char_zhoumin",
+            "hand": "右手掌心",
+            "state": "老周口袋 → 周敏掌心"
+          },
+          {
+            "propId": "prop_watch",
+            "holder": "char_zhoumin",
+            "hand": "左手掌心",
+            "state": "表针在走"
+          }
+        ],
+        "linkIn": {
+          "fromShotId": "shot_0303",
+          "note": "接上一镜尾帧的持握与走针"
+        },
+        "linkOut": {
+          "toShotId": null,
+          "note": "停在握钥匙的手，场 04 首帧从这只手起（场 04 未写）"
+        },
+        "cutPoint": "本镜为场 03 尾镜",
+        "sound": {
+          "sync": [],
+          "post": [
+            "钥匙轻碰",
+            "滴答声延续"
+          ]
+        },
+        "postItems": [],
+        "refs": [
+          {
+            "refId": "ref_laozhou-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_zhoumin-master",
+            "version": 1,
+            "use": "身份",
+            "priority": 1,
+            "status": "未试"
+          },
+          {
+            "refId": "ref_watch",
+            "version": 1,
+            "use": "材质",
+            "priority": 2,
+            "status": "未试"
+          }
+        ],
+        "generation": {
+          "method": "图生",
+          "model": null,
+          "limitsNote": "待核对"
+        },
+        "acceptance": {
+          "frames": [
+            {
+              "tSec": 0,
+              "desc": "手在口袋"
+            },
+            {
+              "tSec": 4,
+              "desc": "钥匙出袋"
+            },
+            {
+              "tSec": 9,
+              "desc": "钥匙入掌心"
+            },
+            {
+              "tSec": 12,
+              "desc": "合指"
+            },
+            {
+              "tSec": 16,
+              "desc": "静止"
+            }
+          ],
+          "fallback": [
+            "改为老周的手与周敏的手的近景（不拍脸），台词不变"
+          ]
+        },
+        "continuity": {
+          "cameraPos": "固定",
+          "rotation": "固定",
+          "focalLengthMm": 40,
+          "subjectMove": "两人原位，手部交换钥匙",
+          "significantMotion": "无"
+        },
+        "nearFiveCheck": "与 SH03-01 同为固定中景，但景别更近且为双人，叙事功能不同（交代→揭示），不构成重复",
+        "status": "草案",
+        "promptId": null,
+        "cameraPreset": {
+          "id": "cam_0304",
+          "label": "SH03-04 中近景双人机位",
+          "note": "关键帧由 src/story/camera.js 从 shot.camera 推导；坐标为导演台世界坐标（米）"
+        }
+      }
+    },
+    "characters": {
+      "char_laozhou": {
+        "id": "char_laozhou",
+        "name": "老周",
+        "role": "修表匠",
+        "age": 60,
+        "want": "把铺子体面地关掉",
+        "fear": "女儿觉得是他逼她接班",
+        "relations": [
+          {
+            "to": "char_zhoumin",
+            "rel": "父亲"
+          }
+        ],
+        "identity": {
+          "immutableAnchors": [
+            "骨相（待定）",
+            "脸部标记（待定）",
+            "头身比例（待定）"
+          ],
+          "allowChange": [
+            "年龄表征",
+            "表情",
+            "服装",
+            "姿态"
+          ]
+        },
+        "wardrobe": [
+          {
+            "id": "wd_laozhou_work",
+            "desc": "深灰粗布工作服、袖套",
+            "era": "示例未设"
+          }
+        ],
+        "masterRef": {
+          "refId": "ref_laozhou-master",
+          "version": 1,
+          "status": "未建立"
+        },
+        "ageVariants": [],
+        "status": "暂定"
+      },
+      "char_zhoumin": {
+        "id": "char_zhoumin",
+        "name": "周敏",
+        "role": "小学教师，从外地回来",
+        "age": 24,
+        "want": "证明自己接得住这间铺子",
+        "fear": "父亲一句你不行",
+        "relations": [
+          {
+            "to": "char_laozhou",
+            "rel": "女儿"
+          }
+        ],
+        "identity": {
+          "immutableAnchors": [
+            "骨相（待定）",
+            "脸部标记（待定）",
+            "头身比例（待定）"
+          ],
+          "allowChange": [
+            "年龄表征",
+            "表情",
+            "服装",
+            "姿态"
+          ]
+        },
+        "wardrobe": [
+          {
+            "id": "wd_zhoumin_travel",
+            "desc": "米色旧毛衣、深蓝长裤",
+            "era": "示例未设"
+          }
+        ],
+        "masterRef": {
+          "refId": "ref_zhoumin-master",
+          "version": 1,
+          "status": "未建立"
+        },
+        "ageVariants": [],
+        "status": "暂定"
+      }
+    },
+    "locations": {
+      "loc_street": {
+        "id": "loc_street",
+        "name": "镇街",
+        "interior": false,
+        "era": "示例未设（待考据）",
+        "landmarks": [
+          "修表铺玻璃门",
+          "街灯",
+          "石板路"
+        ],
+        "keyLight": "街灯（冷，自上而下）",
+        "fillLight": "铺门内透出的台灯暖光",
+        "axis": "周敏自南向北走向铺门；机位保持在她的行进方向左侧",
+        "refs": [],
+        "status": "暂定"
+      },
+      "loc_shop": {
+        "id": "loc_shop",
+        "name": "修表铺",
+        "interior": true,
+        "era": "示例未设（待考据）",
+        "landmarks": [
+          "临街玻璃门（南墙）",
+          "玻璃柜台（西侧靠门）",
+          "工作台（东侧，东端与东墙之间留一人通道）",
+          "绿罩台灯（工作台东端，即老周左手侧）"
+        ],
+        "keyLight": "工作台绿罩台灯（暖，位于工作台东端，自东向西斜下）",
+        "fillLight": "门口街灯（冷，自南向北平射）",
+        "axis": "老周与周敏连线（东西向）；机位保持在轴线南侧，不越轴",
+        "refs": [
+          "ref_shop-plan"
+        ],
+        "status": "暂定"
+      }
+    },
+    "props": {
+      "prop_watch": {
+        "id": "prop_watch",
+        "name": "停摆的怀表",
+        "initialState": "停摆，置于工作台绒布上，表盘朝上",
+        "stateChanges": [
+          {
+            "sceneId": "scene_03",
+            "shotId": "shot_0303",
+            "to": "上弦后走动"
+          }
+        ],
+        "refs": [
+          "ref_watch"
+        ],
+        "status": "暂定"
+      },
+      "prop_key": {
+        "id": "prop_key",
+        "name": "铺门钥匙",
+        "initialState": "在老周上衣口袋",
+        "stateChanges": [
+          {
+            "sceneId": "scene_03",
+            "shotId": "shot_0304",
+            "to": "在周敏掌心"
+          }
+        ],
+        "refs": [],
+        "status": "暂定"
+      },
+      "prop_crate": {
+        "id": "prop_crate",
+        "name": "木箱",
+        "initialState": "未封，置于工作台右侧地面",
+        "stateChanges": [
+          {
+            "sceneId": "scene_03",
+            "shotId": "shot_0301",
+            "to": "已封"
+          }
+        ],
+        "refs": [],
+        "status": "暂定"
+      },
+      "prop_lamp": {
+        "id": "prop_lamp",
+        "name": "绿罩台灯",
+        "initialState": "亮",
+        "stateChanges": [],
+        "refs": [],
+        "status": "暂定"
+      }
+    },
+    "prompts": {
+      "prompt_0303": {
+        "id": "prompt_0303",
+        "shotId": "shot_0303",
+        "version": 1,
+        "status": "草案",
+        "inputs": {
+          "model": null,
+          "maxSec": null,
+          "refSlots": null,
+          "durationSec": 10,
+          "aspect": null,
+          "audio": null,
+          "allowCut": null,
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "note": "待 Muse 核对；未核对前不写模型名与上限"
+        },
+        "modules": [
+          "道具",
+          "肢体",
+          "灯光",
+          "摄影"
+        ],
+        "hardConstraints": [
+          "固定机位",
+          "五指完整、无多余手指",
+          "怀表外观与 SH03-02 一致"
+        ],
+        "firstFrame": "工作台绒布上方的近距俯视；周敏的双手入画，左手掌心托着黄铜怀表，表盘朝上，指针停在 4:17；右手拇指与食指捏住表冠；绿罩台灯的暖光自画面左上斜入，门口街灯的冷光在绒布边缘留一道弱边光。",
+        "timeline": [
+          {
+            "fromSec": 0,
+            "toSec": 4,
+            "text": "右手拇指与食指顺时针拧动表冠三次，每次拧动后约半秒停顿；表壳随手动轻微晃动，无位移。"
+          },
+          {
+            "fromSec": 4,
+            "toSec": 7,
+            "text": "松开表冠；表针开始连续走动，秒针每秒一格；左手保持不动。"
+          },
+          {
+            "fromSec": 7,
+            "toSec": 10,
+            "text": "右手慢慢离开表冠，停在表壳上方约 3 厘米；表针继续走；手指无其他动作。"
+          }
+        ],
+        "tailFrame": "怀表仍在左手掌心，秒针在走，右手悬停在表壳上方，焦点仍在表冠位置。",
+        "fixed": [
+          "机位",
+          "俯角",
+          "焦距",
+          "光位",
+          "怀表外观"
+        ],
+        "variable": [
+          "表冠拧动",
+          "表针起走",
+          "右手位置"
+        ],
+        "overrides": {
+          "film": {},
+          "scene": {}
+        },
+        "lightMaterialPhysics": "黄铜表壳有细小划痕与指纹，绒布纤维可见；金属反光随手动轻微变化；无风、无液体、无碰撞。",
+        "soundSplit": {
+          "sync": [],
+          "post": [
+            "上弦棘轮声",
+            "滴答声"
+          ]
+        },
+        "postItems": [
+          "字幕",
+          "字样"
+        ],
+        "acceptanceFrames": [
+          {
+            "tSec": 0,
+            "desc": "首帧，表停"
+          },
+          {
+            "tSec": 4,
+            "desc": "表冠刚松开"
+          },
+          {
+            "tSec": 7,
+            "desc": "秒针在走"
+          },
+          {
+            "tSec": 10,
+            "desc": "尾帧，右手悬停"
+          }
+        ],
+        "fallback": [
+          "表针走动生成失败时，拆成两段（0–4 秒上弦、4–10 秒表针走动）",
+          "后期合成表针",
+          "取消本特写，在 SH03-04 中只用滴答声交代"
+        ],
+        "selfCheck": [
+          {
+            "round": 1,
+            "scope": "创意、需求、时长、定稿",
+            "findings": [
+              "「电影感」「画面高级」「手指纤细优美」不可检查",
+              "「字幕：走了」属后期项",
+              "「慢动作」与分镜 0–4 秒上弦、10 秒时长冲突",
+              "「镜头缓慢推近」与分镜固定机位冲突"
+            ],
+            "fixed": [
+              "删除不可检查形容词，改为机位、光位、五指完整等可检查项",
+              "字幕移入后期项",
+              "删除慢动作，按真实速度写区间",
+              "改为固定机位"
+            ],
+            "recheck": "定稿无不可检查形容词；无字幕与字样要求；三段区间合计 10 秒，与分镜一致；固定项与变化项已分开。"
+          },
+          {
+            "round": 2,
+            "scope": "空间、人物、道具、光学、物理、表演、跨镜",
+            "findings": [
+              "初稿未写光源",
+              "未写持有手别与持握方式",
+              "未写空间地标",
+              "「背景虚化」无依据",
+              "缺前镜衔接与尾帧状态"
+            ],
+            "fixed": [
+              "补台灯暖光方向与门口冷光边光，与场头主光一致",
+              "左手掌心托表、右手拇指与食指捏表冠",
+              "补绒布与台灯罩边缘",
+              "改为浅景深，焦点在表冠",
+              "首帧写明与 SH03-02 尾帧同一持握，尾帧写明表针在走、右手悬停"
+            ],
+            "recheck": "与分镜场头、SH03-02 尾帧、SH03-04 首帧要求逐项一致。"
+          },
+          {
+            "round": 3,
+            "scope": "模型能力、参考绑定、执行难度、冲突冗余、失败兜底",
+            "findings": [
+              "初稿未写参考绑定",
+              "表针连续走动是精细机械运动，可能超出模型能力",
+              "「手指纤细」易诱发多余手指或畸形",
+              "模型、单段上限、可绑定参考数均未核对",
+              "启用模块 4 个，需确认未超上限"
+            ],
+            "fixed": [
+              "补绑定表三项，用途与优先级明确，状态均为未试",
+              "补两段式与后期合成两条兜底，再加取消特写的兜底",
+              "改为硬约束「五指完整、无多余手指」",
+              "全部标待核对，不写具体数值",
+              "确认 4 个模块未超自定上限，声音模块未启用"
+            ],
+            "recheck": "三项参考用途均属五种合法用途；三条兜底互不冲突；定稿未出现未核对的模型参数。"
+          }
+        ],
+        "trunkAuthor": "DeepSeek"
+      },
+      "prompt_0301": {
+        "id": "prompt_0301",
+        "shotId": "shot_0301",
+        "version": 1,
+        "status": "草案",
+        "inputs": {
+          "model": null,
+          "maxSec": null,
+          "refSlots": null,
+          "durationSec": 8,
+          "aspect": null,
+          "audio": null,
+          "allowCut": null,
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "note": "待 Muse 核对"
+        },
+        "modules": [
+          "空间",
+          "灯光",
+          "道具",
+          "摄影"
+        ],
+        "hardConstraints": [
+          "固定机位",
+          "机位保持在轴线南侧"
+        ],
+        "firstFrame": "修表铺内景中景：老周坐在工作台后，面前是打开的木箱；周敏站在门口，逆着街灯冷光。",
+        "timeline": [
+          {
+            "fromSec": 0,
+            "toSec": 3,
+            "text": "老周把镊子放进木箱。"
+          },
+          {
+            "fromSec": 3,
+            "toSec": 8,
+            "text": "合上箱盖，抬头看向门口。"
+          }
+        ],
+        "tailFrame": "箱盖已合，老周抬头看向门口；周敏仍在门口未动。",
+        "fixed": [
+          "机位",
+          "焦距",
+          "光位",
+          "铺面空间"
+        ],
+        "variable": [
+          "镊子入箱",
+          "箱盖开合",
+          "老周抬头"
+        ],
+        "overrides": {
+          "film": {},
+          "scene": {}
+        },
+        "lightMaterialPhysics": "木箱为旧木料，边缘有磨损；台灯暖光与街灯冷光色温对比稳定；无风。",
+        "soundSplit": {
+          "sync": [],
+          "post": [
+            "镊子落箱",
+            "箱盖合上",
+            "街声"
+          ]
+        },
+        "postItems": [
+          "字幕",
+          "字样"
+        ],
+        "acceptanceFrames": [
+          {
+            "tSec": 0,
+            "desc": "镊子入箱"
+          },
+          {
+            "tSec": 4,
+            "desc": "箱盖合上"
+          },
+          {
+            "tSec": 8,
+            "desc": "抬头"
+          }
+        ],
+        "fallback": [
+          "只拍老周的手与箱盖（近景），不拍全身"
+        ],
+        "selfCheck": [],
+        "trunkAuthor": "DeepSeek"
+      }
+    },
+    "refs": {
+      "ref_laozhou-master": {
+        "id": "ref_laozhou-master",
+        "kind": "身份",
+        "targetType": "character",
+        "targetId": "char_laozhou",
+        "version": 1,
+        "assetId": null,
+        "status": "未建立",
+        "note": "母图尚未建立；按 05 章流程确定"
+      },
+      "ref_zhoumin-master": {
+        "id": "ref_zhoumin-master",
+        "kind": "身份",
+        "targetType": "character",
+        "targetId": "char_zhoumin",
+        "version": 1,
+        "assetId": null,
+        "status": "未建立",
+        "note": "母图尚未建立；按 05 章流程确定"
+      },
+      "ref_watch": {
+        "id": "ref_watch",
+        "kind": "材质",
+        "targetType": "prop",
+        "targetId": "prop_watch",
+        "version": 1,
+        "assetId": null,
+        "status": "未建立",
+        "note": "怀表定版图尚未建立"
+      },
+      "ref_shop-plan": {
+        "id": "ref_shop-plan",
+        "kind": "空间",
+        "targetType": "location",
+        "targetId": "loc_shop",
+        "version": 1,
+        "assetId": null,
+        "status": "未建立",
+        "note": "铺面平面图尚未建立"
+      },
+      "ref_shot0301-tail": {
+        "id": "ref_shot0301-tail",
+        "kind": "首帧",
+        "targetType": "shot",
+        "targetId": "shot_0301",
+        "version": 1,
+        "assetId": null,
+        "status": "未建立",
+        "note": "待 SH03-01 生成后取尾帧"
+      },
+      "ref_shot0302-tail": {
+        "id": "ref_shot0302-tail",
+        "kind": "首帧",
+        "targetType": "shot",
+        "targetId": "shot_0302",
+        "version": 1,
+        "assetId": null,
+        "status": "未建立",
+        "note": "待 SH03-02 生成后取尾帧"
+      }
+    }
+  },
+  "tasks": {},
+  "reviews": {},
+  "timeline": {
+    "collapsed": true,
+    "fps": 24,
+    "tracks": [
+      {
+        "name": "对白",
+        "kind": "dialogue",
+        "clips": [
+          {
+            "shotId": "shot_0302",
+            "fromSec": 3,
+            "toSec": 6,
+            "lineIds": [
+              "line_0301",
+              "line_0302",
+              "line_0303"
+            ],
+            "note": "三句台词，台词时长待实测"
+          },
+          {
+            "shotId": "shot_0303",
+            "fromSec": 4,
+            "toSec": 7,
+            "lineIds": [
+              "line_0304",
+              "line_0305"
+            ],
+            "note": "画外「我知道」与上弦后的「走了」"
+          },
+          {
+            "shotId": "shot_0304",
+            "fromSec": 0,
+            "toSec": 9,
+            "lineIds": [
+              "line_0306"
+            ],
+            "note": "揭示句"
+          }
+        ]
+      },
+      {
+        "name": "动作音",
+        "kind": "action",
+        "clips": [
+          {
+            "shotId": "shot_0301",
+            "fromSec": 0,
+            "toSec": 3,
+            "note": "镊子落进木箱"
+          },
+          {
+            "shotId": "shot_0301",
+            "fromSec": 3,
+            "toSec": 8,
+            "note": "箱盖合上"
+          },
+          {
+            "shotId": "shot_0202",
+            "fromSec": 2,
+            "toSec": 4,
+            "note": "门轴声"
+          },
+          {
+            "shotId": "shot_0303",
+            "fromSec": 0,
+            "toSec": 4,
+            "note": "上弦棘轮声"
+          },
+          {
+            "shotId": "shot_0303",
+            "fromSec": 4,
+            "toSec": 10,
+            "note": "表针滴答"
+          },
+          {
+            "shotId": "shot_0304",
+            "fromSec": 4,
+            "toSec": 9,
+            "note": "钥匙轻碰"
+          }
+        ]
+      },
+      {
+        "name": "环境",
+        "kind": "ambience",
+        "clips": [
+          {
+            "shotId": "shot_0201",
+            "fromSec": 0,
+            "toSec": 4,
+            "note": "镇街夜景环境声"
+          },
+          {
+            "shotId": "shot_0202",
+            "fromSec": 0,
+            "toSec": 4,
+            "note": "门前环境声"
+          },
+          {
+            "shotId": "shot_0301",
+            "fromSec": 0,
+            "toSec": 8,
+            "note": "铺外街声、远处自行车铃"
+          },
+          {
+            "shotId": "shot_0304",
+            "fromSec": 0,
+            "toSec": 16,
+            "note": "铺内静场，滴答声延续"
+          }
+        ]
+      },
+      {
+        "name": "配乐",
+        "kind": "music",
+        "clips": [
+          {
+            "shotId": "shot_0304",
+            "fromSec": 9,
+            "toSec": 16,
+            "assetPath": "assets/samples/sample_audio.wav",
+            "note": "占位配乐线索：CC0 示例素材，尚未导入为项目素材（project.assets 无此条目）"
+          }
+        ]
+      }
+    ]
+  }
+}

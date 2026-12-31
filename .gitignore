@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Upstream research clones (tracked by commit hash in research/*/README.md)
+research/**/upstream*/
+research/infinite-canvas-tapnow/upstream-infinite-canvas/
+research/infinite-canvas-tapnow/upstream-tapnow/
+research/open-storyboard-canvas/upstream/
+
+# Runtime / test artifacts / demo project state
+assets/demo-project/
+tests/artifacts/
+src/canvas/test/artifacts/
+src/director3d/out/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+
+# Secrets & credentials (never commit)
+.env
+.env.*
+*.token
+*.pem
+*.key
+dist/

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>FilmLab 4.0 · 无限画布（FL4-02）</title>
+    <!-- FL4-05 冻结设计 token（css/tokens.css 为指向 specs/ui-ux/tokens.css 的相对软链） -->
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/canvas.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header id="toolbar" class="toolbar-3zone">
+        <div class="brand toolbar-leading">
+          <span class="logo">FL</span>
+          <span class="brand-text">FilmLab 4.0 · 画布</span>
+          <span class="badge">FL4-02</span>
+        </div>
+        <div class="tools toolbar-center" role="toolbar" aria-label="画布工具">
+          <button type="button" data-action="add-text" title="添加文字节点 (Shift+T)">＋文字</button>
+          <button type="button" data-action="add-image" title="导入图片节点">＋图片</button>
+          <button type="button" data-action="add-video" title="导入视频节点">＋视频</button>
+          <button type="button" data-action="add-audio" title="导入音频节点">＋音频</button>
+          <span class="sep"></span>
+          <button type="button" data-action="group" title="Ctrl/Cmd+G">分组</button>
+          <button type="button" data-action="ungroup" title="Ctrl/Cmd+Shift+G">解组</button>
+          <button type="button" data-action="delete" title="Delete">删除</button>
+          <span class="sep"></span>
+          <button type="button" data-action="undo" title="Ctrl/Cmd+Z">撤销</button>
+          <button type="button" data-action="redo" title="Ctrl/Cmd+Shift+Z">重做</button>
+          <span class="sep"></span>
+          <button type="button" data-action="fit" title="F 适应全部">适应</button>
+          <button type="button" data-action="zoom-out" title="缩小">－</button>
+          <span id="zoom-label">100%</span>
+          <button type="button" data-action="zoom-in" title="放大">＋</button>
+        </div>
+        <div class="tools toolbar-trailing" role="toolbar" aria-label="项目与面板">
+          <button type="button" data-action="save" title="Ctrl/Cmd+S 立即保存">保存</button>
+          <button type="button" data-action="export" title="导出项目 JSON">导出</button>
+          <button type="button" data-action="import" title="导入项目 JSON">导入</button>
+          <button id="btn-story-demo" type="button" title="载入《修表铺的最后一夜》示例项目">示例</button>
+          <button id="btn-story-validate" type="button" title="调用宿主故事域校验">校验</button>
+          <button id="btn-director3d" type="button" title="嵌入式 3D 导演台与 Blender 桥接">3D</button>
+          <button id="btn-workflow" type="button" title="AI 生成任务（默认 Mock 演练）">生成</button>
+          <button id="btn-versions" type="button" title="版本列表、回滚与并排对比">版本 <span id="version-count">0</span></button>
+          <button id="btn-agents" type="button" title="AI 员工只读状态">员工<span id="agents-alert" class="alert-dot" hidden></span></button>
+          <div class="more-wrap">
+            <button id="btn-more-tools" type="button" aria-expanded="false" title="更多工具">更多▾</button>
+            <div id="more-menu" class="more-menu" hidden>
+              <button type="button" data-action="fit">适应画布 (F)</button>
+              <button type="button" data-action="group">编组 (⌘G)</button>
+              <button type="button" data-action="ungroup">解组 (⇧⌘G)</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="workspace">
+        <main id="stage" tabindex="0" aria-label="无限画布">
+          <svg id="edge-layer" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g id="edges"></g>
+            <path id="temp-edge" class="temp-edge" style="display: none"></path>
+          </svg>
+
+          <div id="world">
+            <div id="group-layer"></div>
+            <div id="node-layer"></div>
+          </div>
+
+          <div id="marquee" hidden></div>
+          <div id="empty-hint">
+            <strong>空画布</strong>
+            <span>拖入图片 / 视频 / 音频，或点左上角添加节点</span>
+            <span class="hint-small">滚轮平移 · Ctrl/⌘ + 滚轮缩放 · 空格 + 拖动平移 · 拖空白框选 · 双击空白新建文字</span>
+          </div>
+          <div id="statusbar">
+            <span id="project-name"></span>
+            <span id="stat-count"></span>
+            <span id="stat-zoom"></span>
+            <span id="stat-saved"></span>
+            <button id="btn-save-retry" type="button" class="retry-btn" hidden>重试保存</button>
+          </div>
+
+          <div id="host-banner" hidden></div>
+          <div id="toast" hidden></div>
+
+          <input id="file-input" type="file" multiple hidden />
+          <input id="import-input" type="file" accept="application/json,.json" hidden />
+        </main>
+
+        <button id="inspector-hotzone" type="button" hidden title="展开属性栏">属性</button>
+        <aside id="inspector" aria-label="属性栏" data-collapsed="false">
+          <div id="inspector-resizer" class="inspector-resizer" role="separator" aria-orientation="vertical" title="拖动调整属性栏宽度 (280–420px)"></div>
+          <div class="inspector-title">
+            <span id="inspector-type" class="inspector-type">项目</span>
+            <span id="inspector-name" class="inspector-name">项目概览</span>
+            <button id="inspector-collapse" type="button" class="icon-btn" title="折叠属性栏">›</button>
+          </div>
+          <div class="inspector-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="props" class="active">属性</button>
+            <button type="button" role="tab" data-tab="data">数据</button>
+            <button type="button" role="tab" data-tab="history" disabled title="v1 置灰">历史</button>
+          </div>
+          <div id="inspector-body" class="inspector-body" role="tabpanel"></div>
+          <div class="inspector-foot">
+            <button type="button" id="inspector-reset" class="ghost">重置</button>
+            <span class="inspector-hint">字段即时保存</span>
+          </div>
+        </aside>
+      </div>
+
+      <section id="timeline" data-collapsed="true" aria-label="时间线">
+        <div id="tl-collapsed" class="tl-collapsed">
+          <button id="tl-play" type="button" class="icon-btn" title="播放/暂停">▶</button>
+          <span id="tl-time" class="fl-num tl-timecode">00:00:00:00</span>
+          <div id="tl-progress" class="tl-progress" role="slider" aria-label="进度" tabindex="0">
+            <div id="tl-progress-fill"></div>
+          </div>
+          <span id="tl-duration" class="fl-num tl-duration">00:00:05:00</span>
+          <span id="tl-fps" class="tl-fps">24 fps</span>
+          <button id="tl-toggle" type="button" title="展开时间线">展开</button>
+        </div>
+
+        <div id="tl-expanded" class="tl-expanded">
+          <div class="tl-toolbar">
+            <button id="tl-play-expanded" type="button" class="icon-btn" title="播放/暂停">▶</button>
+            <button id="tl-prev-frame" type="button" class="icon-btn" title="上一帧">‹</button>
+            <button id="tl-next-frame" type="button" class="icon-btn" title="下一帧">›</button>
+            <span id="tl-time-expanded" class="fl-num tl-timecode">00:00:00:00</span>
+            <span class="tl-sep"></span>
+            <span id="tl-total-expanded" class="fl-num tl-duration">00:00:05:00</span>
+            <span class="tl-spacer"></span>
+            <label class="tl-check" title="音轨静音"><input id="tl-audio-mute" type="checkbox" /> 静音</label>
+            <label class="tl-zoom" title="配乐/音轨音量">音量 <input id="tl-audio-vol" type="range" min="0" max="150" value="80" /></label>
+            <label class="tl-check" title="6px 吸附（按住 Alt/⌥ 临时关闭）"><input id="tl-snap" type="checkbox" checked /> 吸附</label>
+            <label class="tl-zoom">缩放 <input id="tl-zoom" type="range" min="10" max="400" value="100" /></label>
+            <button id="tl-export-mp4" type="button" class="tl-export-btn" title="调用本地 FFmpeg 渲染多轨成片 MP4">导出成片 MP4</button>
+            <button id="tl-collapse" type="button" title="折叠时间线">收起</button>
+          </div>
+          <div id="tl-trim-bar" class="tl-trim-bar" hidden>
+            <span id="tl-trim-name">未选片段</span>
+            <label>入点(s) <input id="tl-trim-in" type="number" min="0" max="600" step="0.1" value="0" /></label>
+            <label>时长(s) <input id="tl-trim-dur" type="number" min="0.5" max="60" step="0.1" value="3" /></label>
+            <button id="tl-trim-apply" type="button" class="ghost">应用裁剪</button>
+          </div>
+          <div id="tl-export-result" class="tl-export-result" hidden></div>
+          <div class="tl-main">
+            <div id="tl-headers" class="tl-headers"></div>
+            <div id="tl-scroll" class="tl-scroll">
+              <div id="tl-ruler" class="tl-ruler"></div>
+              <div id="tl-tracks" class="tl-tracks"></div>
+              <div id="tl-empty" class="tl-empty" hidden>把视频或音频节点拖到这里 · 当前从画布媒体节点自动生成轨道</div>
+              <div id="tl-playhead" class="tl-playhead"><span id="tl-playhead-label" class="fl-num"></span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div id="version-drawer" class="drawer" hidden aria-label="版本与对比">
+        <div class="drawer-head">
+          <strong>版本与并排对比</strong>
+          <button type="button" class="icon-btn" data-close="version-drawer">×</button>
+        </div>
+        <div id="version-drawer-body" class="drawer-body"></div>
+        <div class="drawer-foot">
+          <span id="version-selection-hint">选择 2–4 项进行并排对比</span>
+          <button type="button" id="version-compare" disabled>并排对比</button>
+        </div>
+      </div>
+
+      <div id="compare-overlay" class="overlay" hidden aria-label="并排对比">
+        <div class="overlay-head">
+          <strong id="compare-title">并排对比</strong>
+          <label class="tl-check"><input id="compare-sync-zoom" type="checkbox" checked /> 同步缩放</label>
+          <label class="tl-check"><input id="compare-sync-play" type="checkbox" checked /> 同步播放</label>
+          <span class="overlay-note">Esc 关闭 · 只读预览，不会修改项目</span>
+          <button type="button" class="icon-btn" data-close="compare-overlay">×</button>
+        </div>
+        <div id="compare-body" class="compare-body"></div>
+      </div>
+
+      <aside id="agents-panel" class="drawer agents-panel" hidden aria-label="AI 员工只读状态">
+        <div class="drawer-head">
+          <strong>AI 员工 · 只读</strong>
+          <span class="drawer-actions">
+            <button type="button" id="agents-refresh" class="ghost">刷新</button>
+            <button type="button" class="icon-btn" data-close="agents-panel">×</button>
+          </span>
+        </div>
+        <div id="agents-body" class="drawer-body"></div>
+      </aside>
+
+      <aside id="workflow-panel" class="drawer workflow-panel" hidden aria-label="AI 生成任务">
+        <div class="drawer-head">
+          <strong>AI 生成任务 · 配额门禁</strong>
+          <button type="button" class="icon-btn" data-close="workflow-panel">×</button>
+        </div>
+        <div class="drawer-body">
+          <form id="workflow-form" class="wf-form">
+            <label>提示词主干
+              <textarea id="workflow-prompt" rows="3" placeholder="输入分镜提示词…">雨夜老式修表铺，暖黄台灯照亮铜质齿轮，35mm 固定机位缓慢推镜</textarea>
+            </label>
+            <label>执行模式
+              <select id="workflow-mode">
+                <option value="mock" selected>Mock 演练（零付费额度）</option>
+                <option value="real">Real 真实生成（需显式授权门禁）</option>
+              </select>
+            </label>
+            <label>厂商适配器（BYOK）
+              <select id="workflow-provider">
+                <option value="mock" selected>本地 Mock 演练（零费用）</option>
+              </select>
+            </label>
+            <button type="submit" id="workflow-submit">提交生成任务</button>
+            <div id="workflow-msg" class="drawer-note"></div>
+          </form>
+          <div class="drawer-section">
+            <h3>任务列表</h3>
+            <div id="workflow-list"></div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="director3d-overlay" class="overlay" hidden aria-label="3D 导演台">
+        <div class="overlay-head">
+          <strong>3D 导演台 · 机位走位与 Blender 5.2.1 桥接</strong>
+          <span class="overlay-note">osc-blender-bridge/v1 · 拖拽旋转 / 滚轮缩放</span>
+          <button type="button" class="icon-btn" data-close="director3d-overlay">×</button>
+        </div>
+        <div class="director3d-body">
+          <div class="director3d-viewport">
+            <canvas id="director3d-canvas" width="840" height="480"></canvas>
+            <div id="director3d-status" class="drawer-note"></div>
+          </div>
+          <aside class="director3d-side">
+            <h3>机位列表</h3>
+            <div id="director3d-cameras" class="d3-cam-list"></div>
+            <label class="d3-ctrl">焦距：<span id="director3d-lens-val">35mm</span>
+              <input id="director3d-lens" type="range" min="18" max="135" value="35" />
+            </label>
+            <label class="d3-ctrl">时间帧：<span id="director3d-frame-val">第 1 / 48 帧</span>
+              <input id="director3d-frame" type="range" min="1" max="48" value="1" />
+            </label>
+            <button type="button" id="director3d-sync-blender" class="tl-export-btn">导出桥接并检测 Blender</button>
+            <button type="button" id="director3d-render-previz" class="tl-export-btn" style="background:#0f766e;border-color:#14b8a6">Blender 渲染首尾帧回画布</button>
+            <div id="director3d-previz-preview" class="d3-previz-preview" hidden></div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="story-report" class="overlay" hidden aria-label="故事校验结果">
+        <div class="overlay-head">
+          <strong>故事域校验结果</strong>
+          <span class="overlay-note">调用 POST /api/story/validate · 只读</span>
+          <button type="button" class="icon-btn" data-close="story-report">×</button>
+        </div>
+        <div id="story-report-body" class="story-report-body"></div>
+      </div>
+    </div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
